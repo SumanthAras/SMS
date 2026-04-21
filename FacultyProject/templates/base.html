@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Faculty Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=4">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <div class="dashboard-layout">
+        {% if session.get('faculty_email') %}
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <img src="https://yt3.googleusercontent.com/YBaznmmcOghrz2H8CnNnvj44BtN72qLXCp5MDtjRLP52dRapEAXtVuvU-9KRE9c-GrX7axu-zMQ=s900-c-k-c0x00ffffff-no-rj" alt="Srinivas University Logo" class="brand-logo" referrerpolicy="no-referrer">
+                <div class="brand-title">Srinivas University</div>
+                <div class="brand-subtitle">Faculty Panel</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('main.dashboard') }}">Dashboard</a></li>
+                <li><a href="{{ url_for('main.timetable_view') }}">Timetable</a></li>
+                <li><a href="{{ url_for('main.students_view') }}">Students & Grades</a></li>
+                <li><a href="{{ url_for('main.assignments_view') }}">Assignments</a></li>
+                <li><a href="{{ url_for('main.attendance_view') }}">Attendance</a></li>
+                <li><a href="{{ url_for('main.virtual_classrooms_view') }}">Virtual Classes</a></li>
+                <li><a href="{{ url_for('main.announcements_view') }}">Announcements</a></li>
+            </ul>
+            <div class="user-profile">
+                <div class="profile-info">
+                    <div class="avatar">{{ session.get('faculty_name', 'F')[0] }}</div>
+                    <div>
+                        <div style="font-weight: 600; font-size: 0.9rem; color: var(--text-main);">{{ session.get('faculty_name') }}</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">{{ session.get('faculty_email') }}</div>
+                        <div style="font-size: 0.75rem; color: var(--brand-accent); margin-top: 5px; font-weight: bold;">(Role: {{ session.get('role', 'faculty') | upper }})</div>
+                    </div>
+                </div>
+                <a href="{{ url_for('main.logout') }}" class="logout-btn">Log Out</a>
+            </div>
+        </aside>
+        {% endif %}
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>
