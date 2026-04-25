@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Login</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ===== BODY BACKGROUND (SAME AS DASHBOARD) ===== */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: url("https://icis.srinivasuniversity.edu.in/images/research.jpg") no-repeat center center/cover;
+    background-attachment: fixed;
+}
+
+/* DARK OVERLAY */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 25, 0.7);
+    z-index: -1;
+}
+
+/* ===== LOGIN CONTAINER ===== */
+.login-box {
+    width: 350px;
+    padding: 30px;
+
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(18px);
+
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.2);
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+
+    text-align: center;
+    color: white;
+
+    animation: fadeIn 0.8s ease;
+}
+
+/* ===== LOGO ===== */
+.login-box .logo img {
+    width: 60px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+/* ===== INPUT ===== */
+.input-box {
+    position: relative;
+    margin: 12px 0;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 12px;
+
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+
+    background: rgba(255,255,255,0.08);
+    color: white;
+
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-box input::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+.input-box input:focus {
+    border-color: #6a11cb;
+    box-shadow: 0 0 10px rgba(106,17,203,0.5);
+}
+
+/* ===== PASSWORD TOGGLE ===== */
+.eye {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+/* ===== BUTTON ===== */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+
+    font-size: 15px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* ===== FOOTER TEXT ===== */
+.footer {
+    margin-top: 15px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 400px) {
+    .login-box {
+        width: 90%;
+        padding: 20px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+    <div class="logo">
+    <img src="https://yt3.googleusercontent.com/YBaznmmcOghrz2H8CnNnvj44BtN72qLXCp5MDtjRLP52dRapEAXtVuvU-9KRE9c-GrX7axu-zMQ=s900-c-k-c0x00ffffff-no-rj">
+</div>
+<h2>Srinivas University</h2>
+    <h2>Admin Login</h2>
+
+    <div class="input-box">
+        <input id="username" placeholder="Username">
+    </div>
+
+    <div class="input-box">
+        <input id="password" type="password" placeholder="Password">
+        <span class="eye" onclick="togglePassword()">👁</span>
+    </div>
+
+    <button onclick="login()">Login</button>
+</div>
+
+<script>
+function togglePassword(){
+    let pass = document.getElementById("password");
+    if(pass.type === "password"){
+        pass.type = "text";
+    }else{
+        pass.type = "password";
+    }
+}
+
+function login(){
+    fetch('/login',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+            username: document.getElementById("username").value,
+            password: document.getElementById("password").value
+        })
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        if(data.status === "success"){
+            window.location.href = "/";
+        }else{
+            alert("Invalid login ❌");
+        }
+    });
+}
+</script>
+
+</body>
+</html>
